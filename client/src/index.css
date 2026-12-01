@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono-id {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .font-signature {
+    font-family: 'Great Vibes', cursive;
+  }
+}
+
+/* 3D Card Flip Animation */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Exact CR80 Print Output (85.60mm x 53.98mm) */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 10mm;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cr80-print-card {
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    overflow: hidden !important;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 0.25mm solid #cbd5e1 !important;
+  }
+}
