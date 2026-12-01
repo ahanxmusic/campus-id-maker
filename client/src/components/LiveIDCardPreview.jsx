@@ -122,7 +122,7 @@ export default function LiveIDCardPreview({
         {viewMode === 'flip' ? (
           <div className="w-full flex justify-center overflow-x-auto py-2">
             <div
-              className="perspective-1200 shrink-0 origin-top transition-transform duration-300"
+              className="card-flip-stage shrink-0"
               style={{
                 width: `${CR80_DIMENSIONS.canvasWidth}px`,
                 height: `${CR80_DIMENSIONS.canvasHeight}px`,
@@ -131,14 +131,12 @@ export default function LiveIDCardPreview({
               <div
                 onClick={() => setSide((prev) => (prev === 'front' ? 'back' : 'front'))}
                 title="Click card to flip"
-                className={`relative w-full h-full preserve-3d transition-transform duration-700 ease-out cursor-pointer drop-shadow-xl ${
-                  isFlipped ? 'rotate-y-180' : ''
-                }`}
+                className={`card-flip-inner cursor-pointer ${isFlipped ? 'is-flipped' : ''}`}
               >
-                <div className="absolute inset-0 backface-hidden">
+                <div className="card-face card-face-front shadow-xl">
                   <IDCardFront card={card} />
                 </div>
-                <div className="absolute inset-0 backface-hidden rotate-y-180">
+                <div className="card-face card-face-back shadow-xl">
                   <IDCardBack card={card} />
                 </div>
               </div>

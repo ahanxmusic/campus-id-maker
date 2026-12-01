@@ -23,7 +23,9 @@ function DefaultCrestLogo({ primary, accent }) {
 }
 
 function AuthorizedStampSvg({ text, color }) {
-  const label = (text || 'DIGITAL DRAFT').slice(0, 18).toUpperCase();
+  const words = (text || 'DIGITAL DRAFT').trim().toUpperCase().split(/\s+/);
+  const line1 = (words[0] || 'CAMPUS').slice(0, 10);
+  const line2 = (words.slice(1).join(' ') || 'CAMPUS ID').slice(0, 10);
   return (
     <svg viewBox="0 0 80 80" className="w-[44px] h-[44px] opacity-85" fill="none">
       <circle cx="40" cy="40" r="35" stroke={color} strokeWidth="2.2" strokeDasharray="3 2" />
@@ -33,11 +35,11 @@ function AuthorizedStampSvg({ text, color }) {
         y="37"
         textAnchor="middle"
         fill={color}
-        fontSize="7.2"
+        fontSize="7"
         fontWeight="700"
         fontFamily="Inter, sans-serif"
       >
-        {label.slice(0, 10)}
+        {line1}
       </text>
       <text
         x="40"
@@ -48,7 +50,7 @@ function AuthorizedStampSvg({ text, color }) {
         fontWeight="600"
         fontFamily="Inter, sans-serif"
       >
-        {label.length > 10 ? label.slice(10) : 'CAMPUS ID'}
+        {line2}
       </text>
     </svg>
   );
